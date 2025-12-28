@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIRIK İĞNE</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4}
+header{background:#111;color:#fff;text-align:center;padding:15px;font-size:22px}
+.box{background:#fff;margin:12px;padding:12px;border-radius:8px}
+input,select,textarea,button{
+  width:100%;padding:10px;margin-top:8px;font-size:16px
+}
+button{background:#1e7e34;color:#fff;border:none;border-radius:6px}
+.list{margin-top:10px}
+.item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #ccc}
+</style>
+</head>
+<body>
+<header>KIRIK İĞNE</header>
+<div class="box">
+  <input id="name" placeholder="Müşteri adı">
+  <input id="phone" placeholder="Telefon (isteğe bağlı)">
+</div>
+<div class="box">
+  <select id="product">
+    <option>Pantolon</option>
+    <option>Ceket</option>
+    <option>Elbise</option>
+    <option>Gömlek</option>
+  </select>
+  <select id="job">
+    <option value="300">Paça</option>
+    <option value="750">Daraltma</option>
+    <option value="450">Kısaltma</option>
+  </select>
+  <input id="price" placeholder="Ücret">
+  <textarea id="note" placeholder="Notlar / Ölçü"></textarea>
+  <input id="date" type="date">
+  <button onclick="add()">➕ İŞİ EKLE</button>
+</div>
+<div class="box">
+  <div id="list" class="list"></div>
+  <strong>Toplam: <span id="total">0</span> ₺</strong>
+</div>
+<script>
+let sum=0;
+function add(){
+  let p=parseInt(price.value||job.value);
+  sum+=p;
+  total.innerText=sum;
+  let div=document.createElement("div");
+  div.className="item";
+  div.innerHTML=product.value+" - "+job.options[job.selectedIndex].text+
+    "<span>"+p+" ₺</span>";
+  list.appendChild(div);
+  price.value=""; note.value="";
+}
+</script>
+</body>
+</html>
